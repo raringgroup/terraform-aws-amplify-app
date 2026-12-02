@@ -1,0 +1,11 @@
+terraform-aws-amplify-app
+Copyright 2026 Raring Group LLC
+
+This product includes software developed by Raring Group LLC (https://github.com/raringgroup).
+
+Portions of this software (_context.tf and examples/*/_context.tf) are derived from
+terraform-null-label (https://github.com/cloudposse/terraform-null-label),
+Copyright 2017-2020 Cloud Posse, LLC, licensed under the Apache License, Version 2.0.
+Modifications by Raring Group LLC:
+- Replaced the upstream null-label module with the Raring Group context module (terraform-null-context).
+- Added the project, region, domain_name and dns_name_format context fields and variables; added a "self" output.
