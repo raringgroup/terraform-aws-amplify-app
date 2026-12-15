@@ -14,22 +14,23 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/hello-world/_outputs.tf
+##  examples/complete/_variables.tf
 ##
-##  Output values.
+##  Input variables.
 ## ----------------------------------------------------------------------------
 
-#output "id" {
-#  description = "ID of the created example"
-#  value       = module.amplify.id
-#}
-#
-#output "example" {
-#  description = "Output \"example\" from example module"
-#  value       = module.amplify.example
-#}
-#
-#output "random" {
-#  description = "Output \"random\" from example module"
-#  value       = module.amplify.random
-#}
+variable "github_organization" {
+  type        = string
+  description = "GitHub organization or user that owns the repository"
+}
+
+variable "github_repo" {
+  type        = string
+  description = "Name of the GitHub repository"
+}
+
+variable "github_access_token" {
+  type        = string
+  sensitive   = true
+  description = "GitHub personal access token used to connect the repository"
+}

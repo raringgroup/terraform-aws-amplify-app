@@ -14,22 +14,11 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/jekyll/_outputs.tf
+##  examples/web-compute/_providers.tf
 ##
-##  Output values.
+##  AWS provider configuration.
 ## ----------------------------------------------------------------------------
 
-#output "id" {
-#  description = "ID of the created example"
-#  value       = module.amplify.id
-#}
-#
-#output "example" {
-#  description = "Output \"example\" from example module"
-#  value       = module.amplify.example
-#}
-#
-#output "random" {
-#  description = "Output \"random\" from example module"
-#  value       = module.amplify.random
-#}
+provider "aws" {
+  region = var.region
+}
