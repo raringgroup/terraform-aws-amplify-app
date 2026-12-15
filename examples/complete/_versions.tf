@@ -14,34 +14,22 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/hello-world/site.tf
+##  examples/complete/_versions.tf
 ##
-##  S3 bucket that the Amplify app reads from.
+##  Terraform and provider version constraints.
 ## ----------------------------------------------------------------------------
 
-resource "aws_s3_bucket" "site" {
-  count = module.context.enabled ? 1 : 0
+terraform {
+  required_version = ">= 1.3.0"
 
-  bucket = module.context.id
-  tags   = module.context.tags
-}
-
-resource "aws_s3_bucket_ownership_controls" "site" {
-  count = module.context.enabled ? 1 : 0
-
-  bucket = one(aws_s3_bucket.site[*].id)
-
-  rule {
-    object_ownership = "BucketOwnerEnforced"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.100.0"
+    }
+    null = {
+      source  = "hashicorp/null"
+      version = ">= 3.0.0"
+    }
   }
-}
-
-resource "aws_s3_bucket_public_access_block" "site" {
-  count = module.context.enabled ? 1 : 0
-
-  bucket                  = one(aws_s3_bucket.site[*].id)
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
 }

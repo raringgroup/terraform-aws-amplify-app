@@ -48,7 +48,8 @@
 
 module "context" {
   # Modified from upstream: uses the Raring Group context module instead of the upstream registry module.
-  source = "git::https://github.com/raringgroup/terraform-null-context.git?ref=v0.1.0"
+  source  = "RaringGroup/context/null"
+  version = "1.0.0"
 
   enabled             = var.enabled
   namespace           = var.namespace

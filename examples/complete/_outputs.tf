@@ -14,52 +14,22 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/hello-world/_variables.tf
+##  examples/complete/_outputs.tf
 ##
-##  Input variables.
+##  Output values.
 ## ----------------------------------------------------------------------------
 
-variable "root_domain" {
-  default = "raringgroup.com"
+output "app_id" {
+  value       = module.amplify.app_id
+  description = "ID of the Amplify app"
 }
 
-variable "github_access_token" {
-  type = string
+output "default_domain" {
+  value       = module.amplify.default_domain
+  description = "Default domain of the Amplify app"
 }
 
-variable "github_organization" {
-  type = string
-}
-
-variable "github_repo" {
-  type = string
-}
-
-variable "environment_variables" {
-  default = {
-    "_BUILD_TIMEOUT" = "30"
-    "_CUSTOM_IMAGE"  = "awsamplifyconsole/build-web:1"
-  }
-}
-
-variable "build_spec" {
-  default = <<-EOT
-    version: 0.1
-    frontend:
-      phases:
-        preBuild:
-          commands:
-            - yarn install
-            - mkdir -p dist
-        build:
-          commands:
-            - yarn run build
-      artifacts:
-        baseDirectory: dist
-        files:
-          - '**/*'
-      cache:
-        paths:
-          - node_modules/**/*
-  EOT
+output "certificate_verification_dns_record" {
+  value       = module.amplify.certificate_verification_dns_record
+  description = "DNS record that verifies the custom domain certificate"
 }

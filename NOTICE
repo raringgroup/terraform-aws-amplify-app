@@ -9,3 +9,8 @@ Copyright 2017-2020 Cloud Posse, LLC, licensed under the Apache License, Version
 Modifications by Raring Group LLC:
 - Replaced the upstream null-label module with the Raring Group context module (terraform-null-context).
 - Added the project, region, domain_name and dns_name_format context fields and variables; added a "self" output.
+- Added the `platform` input (`WEB` or `WEB_COMPUTE`, previously fixed to `WEB`), `compute_role_arn`/`enable_compute_role`/`compute_role_policy_arns`, `cache_config_type`, `custom_headers`, `oauth_token`, `repository_url`, `iam_service_role_arn`, `iam_permissions_boundary`, certificate settings, auto sub domains and further per-branch settings; added outputs for the app ARN, default domain, branches, webhook URLs and roles.
+- Made the GitHub, token and basic auth inputs optional, marked tokens and passwords sensitive, and declared the aws and null providers (previously only an unused random provider).
+- Replaced the deprecated `managed_policy_arns` argument with role policy attachments, and made every resource respect the context `enabled` flag.
+- Switched the context module source to the Terraform Registry (RaringGroup/context/null 1.0.0).
+- Replaced the hello-world and jekyll examples with the `complete` and `web-compute` examples using the standard Raring Group terragrunt layout.

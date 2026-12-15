@@ -14,11 +14,22 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/hello-world/_providers.tf
+##  examples/web-compute/_versions.tf
 ##
-##  Provider configuration for the example.
+##  Terraform and provider version constraints.
 ## ----------------------------------------------------------------------------
 
-provider "local" {
-  # Configuration options
+terraform {
+  required_version = ">= 1.3.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.100.0"
+    }
+    null = {
+      source  = "hashicorp/null"
+      version = ">= 3.0.0"
+    }
+  }
 }

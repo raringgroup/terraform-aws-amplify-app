@@ -14,18 +14,11 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/jekyll/_versions.tf
+##  examples/complete/_providers.tf
 ##
-##  Terraform and provider version constraints.
+##  AWS provider configuration.
 ## ----------------------------------------------------------------------------
 
-terraform {
-  required_version = ">= 1.0"
-
-  required_providers {
-    local = {
-      source  = "hashicorp/local"
-      version = "2.1.0"
-    }
-  }
+provider "aws" {
+  region = var.region
 }

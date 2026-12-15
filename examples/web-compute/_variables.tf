@@ -14,22 +14,23 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/hello-world/_versions.tf
+##  examples/web-compute/_variables.tf
 ##
-##  Terraform and provider version constraints.
+##  Input variables.
 ## ----------------------------------------------------------------------------
 
-terraform {
-  required_version = ">= 1.0"
+variable "github_organization" {
+  type        = string
+  description = "GitHub organization or user that owns the repository"
+}
 
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 4.0"
-    }
-    local = {
-      source  = "hashicorp/local"
-      version = "2.1.0"
-    }
-  }
+variable "github_repo" {
+  type        = string
+  description = "Name of the GitHub repository"
+}
+
+variable "github_access_token" {
+  type        = string
+  sensitive   = true
+  description = "GitHub personal access token used to connect the repository"
 }

@@ -14,52 +14,22 @@
 ## limitations under the License.
 ## ----------------------------------------------------------------------------
 ##
-##  examples/jekyll/_variables.tf
+##  examples/web-compute/_outputs.tf
 ##
-##  Input variables.
+##  Output values.
 ## ----------------------------------------------------------------------------
 
-variable "root_domain" {
-  default = "raringgroup.com"
+output "app_id" {
+  value       = module.amplify.app_id
+  description = "ID of the Amplify app"
 }
 
-variable "github_access_token" {
-  type = string
+output "default_domain" {
+  value       = module.amplify.default_domain
+  description = "Default domain of the Amplify app"
 }
 
-variable "github_organization" {
-  type = string
+output "compute_role_arn" {
+  value       = module.amplify.compute_role_arn
+  description = "ARN of the compute role"
 }
-
-variable "github_repo" {
-  type = string
-}
-
-variable "environment_variables" {
-  default = {
-    "_BUILD_TIMEOUT" = "30"
-    "_CUSTOM_IMAGE"  = "awsamplifyconsole/build-web:1"
-  }
-}
-
-variable "build_spec" {
-  default = <<-EOT
-    version: 0.1
-    frontend:
-      phases:
-        preBuild:
-          commands:
-            - bundle install
-        build:
-          commands:
-            - bundle exec jekyll build --config _config_production.yml
-      artifacts:
-        baseDirectory: _site
-        files:
-          - '**/*'
-      cache:
-        paths:
-          - node_modules/**/*
-  EOT
-}
-
